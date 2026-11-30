@@ -1,0 +1,491 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آزمون مطالعات اجتماعی</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Tahoma, sans-serif;
+  background: linear-gradient(145deg,#e5f3df,#f8fff4,#d1e9c9);
+  color: #214c31;
+  text-align: center;
+  padding: 15px;
+}
+.container {
+  max-width: 650px;
+  margin: 15px auto;
+  background: #fffefa;
+  border: 3px solid #77a66d;
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 5px 20px #557c4c33;
+  position: relative;
+}
+.flowers {
+  font-size: 30px;
+  letter-spacing: 5px;
+  margin: 8px;
+}
+h1 {
+  color: #28613b;
+  font-size: 25px;
+}
+h2 {
+  color: #397d48;
+  font-size: 21px;
+}
+.info {
+  background: #edf7e9;
+  padding: 12px;
+  border-radius: 15px;
+  line-height: 2.2;
+  margin: 15px 0;
+}
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 2px solid #a5c89b;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  margin: 10px 0;
+  background: #fcfff9;
+}
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+button {
+  border: none;
+  background: #43834d;
+  color: white;
+  padding: 13px 25px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 8px;
+}
+button:hover {
+  background: #28613b;
+}
+.timer {
+  background: #fff1d8;
+  color: #9a5b0c;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 21px;
+  font-weight: bold;
+  margin: 15px auto;
+}
+.question {
+  background: #f0f8ed;
+  border: 2px solid #c4dfba;
+  border-radius: 17px;
+  padding: 20px;
+  text-align: right;
+  line-height: 2.2;
+  margin-top: 15px;
+}
+.option {
+  display: block;
+  background: white;
+  border: 1px solid #c4dfba;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 10px 0;
+  cursor: pointer;
+}
+.option input {
+  width: auto;
+  margin-left: 10px;
+}
+.hidden {
+  display: none;
+}
+.result {
+  background: #edf7e9;
+  padding: 15px;
+  border-radius: 15px;
+  text-align: right;
+  line-height: 2.2;
+  margin: 12px 0;
+}
+.correct { color: #18763a; }
+.wrong { color: #bd3434; }
+.review { color: #a16b0b; }
+.small {
+  font-size: 13px;
+  color: #66836b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- صفحه آغازین -->
+<div id="start">
+
+<div class="flowers">🌼 🌿 🌼</div>
+
+<h2>به نام خداوند جان و خرد</h2>
+
+<h1>آزمون پرسش مطالعات اجتماعی</h1>
+
+<div class="info">
+  📅 تاریخ: ۹ آذر ۱۴۰۵<br>
+  👩🏻‍🏫 نام آموزگار: مریم کرمی مقدم<br>
+  🏫 کلاس: پنجم شهید محمد نعمتی
+</div>
+
+<p>دانش‌آموز عزیزم، با دقت به سؤالات پاسخ بده.</p>
+<p>برای هر سؤال ۲ دقیقه فرصت داری.</p>
+
+<input id="studentName" placeholder="نام و نام خانوادگی خود را وارد کنید">
+
+<button onclick="startExam()">شروع آزمون 🌼</button>
+
+<div class="flowers">🌿 🌼 🌿</div>
+</div>
+
+<!-- صفحه آزمون -->
+<div id="exam" class="hidden">
+
+<div class="flowers">🌼 🌿 🌼</div>
+
+<h2 id="questionTitle"></h2>
+
+<div class="timer">
+زمان باقی‌مانده:
+<span id="time">02:00</span>
+</div>
+
+<div id="questionArea" class="question"></div>
+
+<p class="small" id="progress"></p>
+
+<button onclick="nextQuestion()" id="nextBtn">
+سؤال بعدی
+</button>
+
+</div>
+
+<!-- صفحه نتیجه -->
+<div id="resultPage" class="hidden">
+
+<div class="flowers">🌼 🌿 🌼</div>
+
+<h1>کارنامه آزمون مطالعات اجتماعی</h1>
+
+<div class="info">
+نام دانش‌آموز:
+<strong id="resultName"></strong><br>
+تاریخ: ۹ آذر ۱۴۰۵
+</div>
+
+<h2>نتیجه پاسخ‌ها</h2>
+
+<div id="answersResult"></div>
+
+<div class="result">
+<strong>پاسخ سؤال پنجم:</strong>
+<p id="fifthAnswer"></p>
+</div>
+
+<div class="info" id="score"></div>
+
+<p>خسته نباشی عزیزم 🌼</p>
+
+<button onclick="window.print()">چاپ نتیجه</button>
+
+</div>
+</div>
+
+<script>
+
+const questions = [
+
+{
+ title: "سؤال اول ـ جای خالی",
+ type: "text",
+ question: "............... مهم‌ترین منابع آب شیرین هستند.",
+ answer: "رودها"
+},
+
+{
+ title: "سؤال دوم ـ تعریف کنید",
+ type: "text",
+ question: "قنات را تعریف کنید.",
+ answer: "به تونل‌های زیرزمینی که آب خودبه‌خود از نواحی پرفشار به نواحی کم‌فشار می‌رود، قنات می‌گویند."
+},
+
+{
+ title: "سؤال سوم ـ چهارگزینه‌ای",
+ type: "choice",
+ question: "کدام یک از رودهای زیر به دریاچه ارومیه می‌ریزند؟",
+ options: [
+ "الف) قزل‌اوزن",
+ "ب) اترک",
+ "ج) ارس",
+ "د) تلخه‌رود"
+ ],
+ answer: 3
+},
+
+{
+ title: "سؤال چهارم ـ چهارگزینه‌ای",
+ type: "choice",
+ question: "کدام رود، رود مرزی است؟",
+ options: [
+ "الف) اروندرود",
+ "ب) سیمینه‌رود",
+ "ج) جاجرود",
+ "د) کارون"
+ ],
+ answer: 0
+},
+
+{
+ title: "سؤال پنجم ـ پاسخ تشریحی",
+ type: "text",
+ question: "چرا کشور ایران کشوری کم‌آب است؟",
+ answer: ""
+}
+
+];
+
+let current = 0;
+let seconds = 120;
+let clock;
+let answers = [];
+let student = "";
+
+function startExam() {
+ student = document.getElementById("studentName").value.trim();
+
+ if (!student) {
+   alert("لطفاً نام و نام خانوادگی خود را وارد کنید.");
+   return;
+ }
+
+ document.getElementById("start").classList.add("hidden");
+ document.getElementById("exam").classList.remove("hidden");
+
+ showQuestion();
+}
+
+function showQuestion() {
+
+ clearInterval(clock);
+ seconds = 120;
+
+ let q = questions[current];
+
+ document.getElementById("questionTitle").innerText = q.title;
+ document.getElementById("progress").innerText =
+ "سؤال " + (current + 1) + " از ۵";
+
+ let area = document.getElementById("questionArea");
+
+ let html = "<strong>" + q.question + "</strong>";
+
+ if (q.type === "choice") {
+   q.options.forEach((option, index) => {
+     html += `
+       <label class="option">
+       <input type="radio" name="answer" value="${index}">
+       ${option}
+       </label>
+     `;
+   });
+ } else {
+   html += `
+   <textarea id="writtenAnswer"
+   placeholder="پاسخ خود را اینجا بنویسید..."></textarea>
+   `;
+ }
+
+ area.innerHTML = html;
+
+ document.getElementById("nextBtn").innerText =
+ current === 4 ? "پایان آزمون و مشاهده نتیجه" : "ثبت پاسخ و سؤال بعدی";
+
+ updateTimer();
+
+ clock = setInterval(() => {
+   seconds--;
+   updateTimer();
+
+   if (seconds <= 0) {
+     clearInterval(clock);
+     saveAnswer();
+     goNext();
+   }
+ }, 1000);
+}
+
+function updateTimer() {
+ let min = Math.floor(seconds / 60);
+ let sec = seconds % 60;
+
+ document.getElementById("time").innerText =
+ String(min).padStart(2,"0") + ":" +
+ String(sec).padStart(2,"0");
+}
+
+function saveAnswer() {
+ let q = questions[current];
+ let answer = "";
+
+ if (q.type === "choice") {
+   let selected = document.querySelector(
+     'input[name="answer"]:checked'
+   );
+   answer = selected ? Number(selected.value) : null;
+ } else {
+   answer = document.getElementById("writtenAnswer").value.trim();
+ }
+
+ answers[current] = answer;
+}
+
+function nextQuestion() {
+ saveAnswer();
+ goNext();
+}
+
+function goNext() {
+ clearInterval(clock);
+
+ if (current < 4) {
+   current++;
+   showQuestion();
+ } else {
+   showResult();
+ }
+}
+
+function normalize(str) {
+ return (str || "")
+ .replace(/ي/g,"ی")
+ .replace(/ك/g,"ک")
+ .replace(/‌/g," ")
+ .replace(/[.,،؛:]/g,"")
+ .replace(/\s+/g," ")
+ .trim();
+}
+
+function checkAnswer(index) {
+ let q = questions[index];
+ let a = answers[index];
+
+ if (a === null || a === undefined || a === "") {
+   return "بدون پاسخ";
+ }
+
+ if (index === 0) {
+   let text = normalize(a);
+   return (text === "رود" || text === "رودها")
+     ? "صحیح" : "نیازمند بررسی";
+ }
+
+ if (index === 1) {
+   let text = normalize(a);
+   let keywords = [
+     "تونل",
+     "زیرزمینی",
+     "پرفشار",
+     "کم فشار"
+   ];
+   let found = keywords.filter(k => text.includes(k)).length;
+
+   return found === 4 ? "صحیح" : "نیازمند بررسی آموزگار";
+ }
+
+ if (index === 2) {
+   return a === 3 ? "صحیح" : "نادرست";
+ }
+
+ if (index === 3) {
+   return a === 0 ? "صحیح" : "نادرست";
+ }
+}
+
+function showResult() {
+ document.getElementById("exam").classList.add("hidden");
+ document.getElementById("resultPage").classList.remove("hidden");
+
+ document.getElementById("resultName").innerText = student;
+
+ let html = "";
+ let correct = 0;
+
+ for (let i = 0; i < 4; i++) {
+
+   let status = checkAnswer(i);
+   let cls = status === "صحیح" ? "correct" :
+             status === "نادرست" ? "wrong" : "review";
+
+   if (status === "صحیح") correct++;
+
+   let displayAnswer = answers[i];
+
+   if (questions[i].type === "choice" &&
+       displayAnswer !== null &&
+       displayAnswer !== undefined) {
+     displayAnswer = questions[i].options[displayAnswer];
+   }
+
+   if (i === 1) {
+     html += `
+       <div class="result">
+       <strong>سؤال ۲: تعریف قنات</strong><br>
+       پاسخ دانش‌آموز: ${escapeHTML(displayAnswer || "بدون پاسخ")}<br>
+       پاسخ معیار: ${questions[i].answer}<br>
+       <span class="${cls}">${status}</span>
+       </div>
+     `;
+   } else {
+     html += `
+       <div class="result">
+       <strong>${questions[i].title}</strong><br>
+       پاسخ دانش‌آموز: ${escapeHTML(displayAnswer === null || displayAnswer === undefined || displayAnswer === "" ? "بدون پاسخ" : displayAnswer)}<br>
+       <span class="${cls}">${status}</span>
+       </div>
+     `;
+   }
+ }
+
+ document.getElementById("answersResult").innerHTML = html;
+
+ document.getElementById("fifthAnswer").innerText =
+ answers[4] || "دانش‌آموز پاسخی ثبت نکرده است.";
+
+ document.getElementById("score").innerHTML =
+ "تعداد پاسخ‌های صحیح قطعی: " + correct + " از ۴<br>" +
+ "سؤال دوم در صورت نیاز باید توسط آموزگار بازبینی شود.<br>" +
+ "سؤال پنجم تشریحی است و نیاز به تصحیح آموزگار دارد.";
+}
+
+function escapeHTML(value) {
+ return String(value).replace(/[&<>"']/g, c => ({
+   "&":"&amp;",
+   "<":"&lt;",
+   ">":"&gt;",
+   '"':"&quot;",
+   "'":"&#39;"
+ }[c]));
+}
+
+</script>
+</body>
+</html>
